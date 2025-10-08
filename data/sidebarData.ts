@@ -1,4 +1,4 @@
-import type { SidebarDataProps } from '../packages/index'
+import type { i_SidebarData } from '../packages/index'
 
 import { user } from './userData'
 
@@ -51,7 +51,7 @@ const sidebarSettings = {
   ],
 }
 
-export const sidebarData: SidebarDataProps = {
+export const sidebarData: i_SidebarData = {
   header: {
     logo: BrandDark,
   },

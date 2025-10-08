@@ -10,8 +10,6 @@ import {
   i_SidebarContent,
 } from './Sidebar.types'
 
-import '../scss/global.scss'
-
 function Sidebar({ sidebarData, isMobile }: i_SidebarProps) {
   const [isCollapsed, setIsCollapsed] = useState<boolean>(false)
   const pathname = usePathname()

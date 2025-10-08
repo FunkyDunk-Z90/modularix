@@ -28,7 +28,7 @@ interface i_SidebarFooter {
   settings: i_SidebarContent
 }
 
-interface i_SidebarData {
+export interface i_SidebarData {
   header: i_SidebarHeader
   content: i_SidebarContent[]
   footer: i_SidebarFooter

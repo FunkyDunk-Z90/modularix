@@ -1,9 +1,8 @@
 @use './variables' as *;
 
-@use './_components/header.scss';
-@use './_components/sidebar.scss';
+@use './sidebar.scss';
 
-@import 'modularix/dist/style.css';
+// @import 'modularix/dist/style.css';
 
 *,
 *::before,

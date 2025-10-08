@@ -1,5 +1,5 @@
-@use "./variables.scss" as *;
-@use "./mixins.scss" as *;
+@use './_variables.scss' as *;
+@use './_mixins.scss' as *;
 
 .btn {
   cursor: pointer;

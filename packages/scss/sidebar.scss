@@ -1,4 +1,4 @@
-@use '../variables' as *;
+@use './_variables' as *;
 
 .wrapper-sidebar {
   position: fixed;
@@ -6,7 +6,6 @@
   display: grid;
   grid-template-rows: auto 1fr auto;
   width: 240px;
-  height: calc(100vh - 42px);
   background-color: var(--bg-color);
   border-right: var(--border-color);
   transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
@@ -69,6 +68,13 @@
   &:hover {
     stroke: $primary;
     fill: $primary;
+  }
+
+  @media (max-width: $tablet) {
+    &:hover {
+      stroke: var(--text-color);
+      fill: var(--text-color);
+    }
   }
 }
 
@@ -145,7 +151,7 @@
   }
 
   &.active {
-    background-color: var(--primary-color);
+    background-color: var(--bg-secondary-color);
 
     &::before {
       opacity: 0;

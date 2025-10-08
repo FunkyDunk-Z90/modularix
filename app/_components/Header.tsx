@@ -25,9 +25,9 @@ interface i_headerProps {
   brand?: StaticImageData
   businessName?: string
   hasNavbar: boolean
-  hasSidebar: boolean
+  // hasSidebar: boolean
   navbarItems: i_Link[]
-  sidebarData: i_SidebarData
+  // sidebarData: i_SidebarData
   //   isMobile: boolean
   user?: i_User
 }
@@ -37,9 +37,9 @@ function Header({
   logo,
   brand,
   hasNavbar,
-  hasSidebar,
+  // hasSidebar,
   navbarItems,
-  sidebarData,
+  // sidebarData,
   //   isMobile,
   user,
 }: i_headerProps) {
@@ -83,7 +83,7 @@ function Header({
           </div>
         </div>
       )}
-      {hasSidebar && <Sidebar sidebarData={sidebarData} isMobile={isMobile} />}
+      {/* {hasSidebar && <Sidebar sidebarData={sidebarData} isMobile={isMobile} />} */}
 
       {user ? (
         <div className="wrapper-account">

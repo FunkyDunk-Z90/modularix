@@ -1,5 +1,5 @@
 // Colours
-$dark: #1e1e1e;
+$dark: #181818;
 $dark-secondary: #353535;
 $dark-blur: #1e1e1e9f;
 $light: #e0e0e0;
@@ -30,3 +30,8 @@ $desktop: 1025px;
 // Containers
 $gallery-50px: repeat(auto-fit, minmax(calc(50px), 1fr));
 $gallery-100px: repeat(auto-fit, minmax(calc(100px), 1fr));
+
+// Sizes
+$sidebar-max: 270px;
+$sidebar-min: 50px;
+$header-height: 62px;

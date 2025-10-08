@@ -1,24 +1,28 @@
 @use './_variables' as *;
 
-.wrapper-header {
+.header {
   position: relative;
   display: flex;
   justify-content: space-between;
   background-color: var(--bg-secondary-color);
   align-items: center;
-  margin-inline: auto;
   padding-inline: $large;
   height: 42px;
 }
 
-.wrapper-navbar {
+.navbar {
   display: flex;
   width: 100%;
   justify-content: flex-end;
 }
 
-.wrapper-navbar-items {
+.navbar-items {
   display: flex;
   gap: $medium;
   margin-inline: $large;
+}
+
+.company-logo {
+  height: var(--header-height);
+  width: max-content;
 }

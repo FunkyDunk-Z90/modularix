@@ -2,6 +2,7 @@
 @use './mixins' as *;
 
 @use './header.scss';
+@use './rootLayout.scss';
 // @use './sidebar.scss';
 
 @import 'modularix/dist/style.css';
@@ -12,8 +13,7 @@
   margin: 0;
   padding: 0;
   box-sizing: border-box;
-  font-family: Garamond, Baskerville, Baskerville Old Face, Hoefler Text,
-    Times New Roman, serif;
+
   -webkit-tap-highlight-color: transparent;
 }
 
@@ -29,6 +29,9 @@
   --disabled-color: #{$disabled};
   --text-box: #{$light-secondary};
   --border-color: #{$border-light};
+  --sidebar-max: #{$sidebar-max};
+  --sidebar-min: #{$sidebar-min};
+  --header-height: #{$header-height};
 }
 
 @media (prefers-color-scheme: dark) {
@@ -78,9 +81,9 @@ input::-webkit-inner-spin-button {
   display: block;
   width: 100%;
   object-fit: cover;
+  cursor: pointer;
 
   &.icon {
-    cursor: pointer;
     height: 40px;
     width: 40px;
     border-radius: 50%;
@@ -94,21 +97,29 @@ input::-webkit-inner-spin-button {
     background-color: var(--bg-color);
   }
 
+  &.m {
+    height: 40px;
+    width: 40px;
+  }
+
   &.brand {
-    cursor: pointer;
     max-height: 100%;
     height: auto;
     width: auto;
   }
 
   &.avatar {
-    cursor: pointer;
     height: 35px;
     width: 35px;
     border-radius: 50%;
 
     &:hover {
-      outline: var(--border-color);
+      outline: 1px solid var(--text-color);
     }
   }
+}
+
+.footer {
+  height: 80px;
+  border-top: 1px solid var(--bg-secondary-color);
 }

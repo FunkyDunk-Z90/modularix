@@ -1,18 +1,18 @@
 @use './_variables' as *;
 
-.wrapper-sidebar {
-  position: fixed;
-  inset: 42px auto 0 0;
+.sidebar {
+  position: relative;
   display: grid;
   grid-template-rows: auto 1fr auto;
-  width: 240px;
+  width: var(--sidebar-max);
   background-color: var(--bg-color);
   border-right: var(--border-color);
   transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
   z-index: 100;
 
   &.collapsed {
-    width: 50px;
+    width: var(--sidebar-min);
+    overflow: visible;
 
     .sidebar-toggle {
       transform: translateY(-50%) scaleX(1) translateX(0);
@@ -25,7 +25,7 @@
       transform: translateX(-10px);
     }
 
-    .wrapper-sidebar-badge {
+    .sidebar-badge {
       opacity: 0;
       transform: scale(0.8);
     }
@@ -38,47 +38,42 @@
   }
 }
 
-.wrapper-sidebar-header {
-  display: flex;
-  justify-items: center;
-  align-items: center;
-  padding: $medium;
-  border-bottom: var(--border-color);
-  height: 42px;
-  position: relative;
-}
+// .sidebar-header {
+//   display: flex;
+//   justify-items: center;
+//   align-items: center;
+//   padding: $medium;
+//   border-bottom: var(--border-color);
+//   height: 42px;
+//   position: relative;
+// }
 
 .sidebar-toggle {
   position: absolute;
   right: $medium;
-  top: 50%;
+  top: 15px;
+  right: -28px;
   display: grid;
   place-items: center;
   cursor: pointer;
-  stroke: var(--text-color);
-  fill: var(--text-color);
-  height: 30px;
-  width: 30px;
+  stroke: var(--primary-color);
+  fill: var(--primary-color);
+  height: 28px;
+  width: 28px;
   margin-left: auto;
-  border-radius: $border-radius;
+  border-radius: 50%;
   transform: translateY(-50%) scaleX(-1) translateX(0);
   transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1), stroke 0.25s ease,
     fill 0.25s ease;
+  z-index: 1000;
 
   &:hover {
-    stroke: $primary;
-    fill: $primary;
-  }
-
-  @media (max-width: $tablet) {
-    &:hover {
-      stroke: var(--text-color);
-      fill: var(--text-color);
-    }
+    stroke: var(--primary-soft-color);
+    fill: var(--primary-soft-color);
   }
 }
 
-.wrapper-sidebar-sections {
+.sidebar-sections {
   display: grid;
   align-content: start;
   width: 100%;
@@ -119,7 +114,7 @@
   align-items: center;
   justify-content: space-between;
   width: 100%;
-  padding: $small;
+  padding: $small $medium;
   gap: $medium;
   border-radius: $border-radius;
   cursor: pointer;
@@ -139,7 +134,7 @@
   }
 
   &:hover {
-    color: var(--text-color);
+    color: var(--primary-soft-color);
 
     &::before {
       opacity: 1;
@@ -157,6 +152,15 @@
       opacity: 0;
     }
   }
+}
+
+.sidebar-icon {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  align-items: center;
+  overflow: visible;
+  z-index: 300;
 }
 
 .sidebar-icon {
@@ -192,7 +196,7 @@
     transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-.wrapper-sidebar-badge {
+.sidebar-badge {
   flex-shrink: 0;
   opacity: 1;
   transform: scale(1);
@@ -215,7 +219,7 @@
   transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-.wrapper-sidebar-footer {
+.sidebar-footer {
   display: grid;
   width: 100%;
   border-top: var(--border-color);

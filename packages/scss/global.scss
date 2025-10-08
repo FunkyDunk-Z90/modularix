@@ -1,8 +1,7 @@
 @use './variables' as *;
 
 @use './sidebar.scss';
-
-// @import 'modularix/dist/style.css';
+@use './card.scss';
 
 *,
 *::before,
@@ -10,8 +9,7 @@
   margin: 0;
   padding: 0;
   box-sizing: border-box;
-  font-family: Garamond, Baskerville, Baskerville Old Face, Hoefler Text,
-    Times New Roman, serif;
+
   -webkit-tap-highlight-color: transparent;
 }
 
@@ -20,6 +18,7 @@
   --bg-secondary-color: #{$light-secondary};
   --text-color: #{$dark};
   --primary-color: #{$primary};
+  --primary-soft-color: #{$primary-soft};
   --accent-color: #{$accent};
   --danger-color: #{$danger};
   --warning-color: #{$warning};
@@ -27,6 +26,9 @@
   --disabled-color: #{$disabled};
   --text-box: #{$light-secondary};
   --border-color: #{$border-light};
+  --sidebar-max: #{$sidebar-max};
+  --sidebar-min: #{$sidebar-min};
+  --header-height: #{$header-height};
 }
 
 @media (prefers-color-scheme: dark) {
@@ -47,6 +49,7 @@ body {
   cursor: default;
   overflow-y: auto;
   overflow-x: auto;
+  font-family: var(--fantasy-font);
 }
 
 ::-webkit-scrollbar {

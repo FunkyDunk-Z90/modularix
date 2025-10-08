@@ -2,8 +2,8 @@ import type { i_SidebarData } from '../packages/index'
 
 import { user } from './userData'
 
-import Logo from '../assets/modularix-logo.svg'
 import BrandDark from '../assets/modularix-brand-darkmode.svg'
+import Logo from '@/assets/modularix-logo.svg'
 
 const sidebarSections = [
   {
@@ -40,24 +40,10 @@ const sidebarSections = [
     ],
   },
 ]
-const sidebarSettings = {
-  sectionContents: [
-    {
-      icon: Logo,
-      id: 'settings',
-      label: 'Settings',
-      url: '/settings',
-    },
-  ],
-}
 
 export const sidebarData: i_SidebarData = {
   header: {
-    logo: BrandDark,
+    logo: Logo,
   },
   content: sidebarSections,
-  footer: {
-    settings: sidebarSettings,
-    user,
-  },
 }

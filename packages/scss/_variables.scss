@@ -6,6 +6,7 @@ $light: #e0e0e0;
 $light-secondary: #ebebeb;
 $light-blur: #e0e0e06e;
 $primary: #80466e;
+$primary-soft: #865e79;
 $accent: #cfae70;
 $danger: #b0182c;
 $warning: #dbd02e;
@@ -30,3 +31,8 @@ $desktop: 1025px;
 // Containers
 $gallery-50px: repeat(auto-fit, minmax(calc(50px), 1fr));
 $gallery-100px: repeat(auto-fit, minmax(calc(100px), 1fr));
+
+// Sizes
+$sidebar-max: 270px;
+$sidebar-min: 50px;
+$header-height: 42px;

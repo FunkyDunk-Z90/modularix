@@ -1,0 +1,9 @@
+@use './_variables' as *;
+
+.wrapper-card.modal {
+  position: absolute;
+  top: 50%;
+  left: calc(100% + 12px); // ✅ place right beside icon
+  transform: translateY(-50%);
+  z-index: 999;
+}

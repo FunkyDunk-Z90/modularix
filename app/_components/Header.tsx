@@ -1,12 +1,7 @@
 'use client'
 
-import { useEffect, useState } from 'react'
 import Image, { StaticImageData } from 'next/image'
-
-import SidebarLight from '../../public/sidebar-light.svg'
-import SidebarDark from '../../public/sidebar-dark.svg'
-
-import Sidebar, { i_SidebarData } from './Sidebar'
+import Link from 'next/link'
 
 interface i_Link {
   id: string
@@ -23,13 +18,12 @@ interface i_User {
 interface i_headerProps {
   logo: StaticImageData
   brand?: StaticImageData
-  businessName?: string
+  businessName: string
   hasNavbar: boolean
-  // hasSidebar: boolean
+  hasSidebar: boolean
   navbarItems: i_Link[]
-  // sidebarData: i_SidebarData
-  //   isMobile: boolean
   user?: i_User
+  isMobile: boolean
 }
 
 function Header({
@@ -37,17 +31,13 @@ function Header({
   logo,
   brand,
   hasNavbar,
-  // hasSidebar,
+  hasSidebar,
   navbarItems,
-  // sidebarData,
-  //   isMobile,
   user,
+  isMobile,
 }: i_headerProps) {
-  const [isCollapsed, setIsCollapsed] = useState(false)
-  const [isMobile, setIsMobile] = useState(false)
-
   const CompanyIcon = () => {
-    if ((brand && !isMobile) || (brand && !isCollapsed)) {
+    if (brand && !isMobile) {
       return (
         <Image
           src={brand}
@@ -61,7 +51,7 @@ function Header({
         <Image
           src={logo}
           alt={`${businessName}'s logo`}
-          className="img logo"
+          className="img logo m"
           priority={true}
         />
       )
@@ -69,12 +59,15 @@ function Header({
   }
 
   return (
-    <section className="wrapper-header">
-      {<CompanyIcon />}
-      {businessName && <h1 className="business-name">{businessName}</h1>}
+    <header className="header">
+      <div className={`company-logo ${hasSidebar ? 'has-sidebar' : ''}`}>
+        <Link href={'/'}>
+          <CompanyIcon />
+        </Link>
+      </div>
       {hasNavbar && (
-        <div className="wrapper-navbar">
-          <div className="wrapper-navbar-items">
+        <div className="navbar">
+          <div className="navbar-items">
             {navbarItems.map((link) => (
               <div className="nav-link" key={link.id}>
                 {link.label}
@@ -83,10 +76,9 @@ function Header({
           </div>
         </div>
       )}
-      {/* {hasSidebar && <Sidebar sidebarData={sidebarData} isMobile={isMobile} />} */}
 
       {user ? (
-        <div className="wrapper-account">
+        <div className="account">
           <Image
             src={user.avatar}
             alt={`${user.username}'s logo`}
@@ -97,7 +89,7 @@ function Header({
       ) : (
         'login'
       )}
-    </section>
+    </header>
   )
 }
 

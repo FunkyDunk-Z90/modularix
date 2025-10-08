@@ -4,11 +4,19 @@ import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import Image from 'next/image'
+import { Bolt } from 'lucide-react'
 import {
   i_SidebarProps,
   i_SidebarItem,
   i_SidebarContent,
 } from './Sidebar.types'
+
+const sidebarSettings = {
+  // icon: Bolt,
+  id: 'settings',
+  label: 'Settings',
+  url: '/settings',
+}
 
 function Sidebar({ sidebarData, isMobile }: i_SidebarProps) {
   const [isCollapsed, setIsCollapsed] = useState<boolean>(false)
@@ -38,10 +46,10 @@ function Sidebar({ sidebarData, isMobile }: i_SidebarProps) {
           isCollapsed ? 'collapsed' : ''
         }`}
       >
-        <Image src={icon} alt={`${label} icon`} className="sidebar-icon" />
+        {/* <div className="sidebar-icon">{icon}</div> */}
         <p className="item-label">{label}</p>
         {badge && (
-          <div className="wrapper-sidebar-badge">
+          <div className="sidebar-badge">
             <p className="item-badge">{badge}</p>
           </div>
         )}
@@ -65,16 +73,8 @@ function Sidebar({ sidebarData, isMobile }: i_SidebarProps) {
   }
 
   return (
-    <div className={`wrapper-sidebar ${collapsedClassName}`}>
-      {/* Header */}
-      <div className="wrapper-sidebar-header">
-        {header.logo && (
-          <Image
-            src={header.logo}
-            alt={`company logo`}
-            className="sidebar-brand"
-          />
-        )}
+    <aside className={`sidebar ${collapsedClassName}`}>
+      <div className="sidebar-header">
         <svg
           viewBox="0 0 24 24"
           className="sidebar-toggle"
@@ -85,16 +85,19 @@ function Sidebar({ sidebarData, isMobile }: i_SidebarProps) {
         </svg>
       </div>
 
-      {/* Main Content Sections */}
-      <div className="wrapper-sidebar-sections">
+      <div className="sidebar-sections">
         {content.map((section, i) => renderSidebarSection(section, i))}
       </div>
 
-      {/* Footer */}
-      <div className="wrapper-sidebar-footer">
-        {renderSidebarSection(footer.settings, 'footer')}
+      {footer && (
+        <div className="sidebar-footer">
+          {renderSidebarSection(footer.content, 'footer')}
+        </div>
+      )}
+      <div className="sidebar-settings">
+        {/* {renderSidebarItem(sidebarSettings)} */}
       </div>
-    </div>
+    </aside>
   )
 }
 

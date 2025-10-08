@@ -1,0 +1,237 @@
+@use '../variables' as *;
+
+.wrapper-sidebar {
+  position: fixed;
+  inset: 42px auto 0 0;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  width: 240px;
+  height: calc(100vh - 42px);
+  background-color: var(--bg-color);
+  border-right: var(--border-color);
+  transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 100;
+
+  &.collapsed {
+    width: 50px;
+
+    .sidebar-toggle {
+      transform: translateY(-50%) scaleX(1) translateX(0);
+    }
+
+    .item-label {
+      opacity: 0;
+      transition: opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+        transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      transform: translateX(-10px);
+    }
+
+    .wrapper-sidebar-badge {
+      opacity: 0;
+      transform: scale(0.8);
+    }
+
+    .sidebar-brand {
+      opacity: 0;
+      transition: opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+        transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+  }
+}
+
+.wrapper-sidebar-header {
+  display: flex;
+  justify-items: center;
+  align-items: center;
+  padding: $medium;
+  border-bottom: var(--border-color);
+  height: 42px;
+  position: relative;
+}
+
+.sidebar-toggle {
+  position: absolute;
+  right: $medium;
+  top: 50%;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  stroke: var(--text-color);
+  fill: var(--text-color);
+  height: 30px;
+  width: 30px;
+  margin-left: auto;
+  border-radius: $border-radius;
+  transform: translateY(-50%) scaleX(-1) translateX(0);
+  transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1), stroke 0.25s ease,
+    fill 0.25s ease;
+
+  &:hover {
+    stroke: $primary;
+    fill: $primary;
+  }
+}
+
+.wrapper-sidebar-sections {
+  display: grid;
+  align-content: start;
+  width: 100%;
+  height: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: thin;
+  scrollbar-color: var(--bg-secondary-color) transparent;
+
+  &::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background-color: var(--bg-secondary-color);
+    border-radius: $border-radius;
+  }
+}
+
+.sidebar-section {
+  display: grid;
+  width: 100%;
+  padding: $medium;
+  gap: $small;
+
+  &:not(:last-child) {
+    border-bottom: var(--border-color);
+  }
+}
+
+.sidebar-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: $small;
+  gap: $medium;
+  border-radius: $border-radius;
+  cursor: pointer;
+  color: var(--text-color);
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  overflow: hidden;
+  text-align: start;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-color: var(--bg-secondary-color);
+    opacity: 0;
+    transition: opacity 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: -1;
+  }
+
+  &:hover {
+    color: var(--text-color);
+
+    &::before {
+      opacity: 1;
+    }
+  }
+
+  &:active {
+    transform: scale(0.98);
+  }
+
+  &.active {
+    background-color: var(--primary-color);
+
+    &::before {
+      opacity: 0;
+    }
+  }
+}
+
+.sidebar-icon {
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  background-color: var(--bg-color);
+  border-radius: $border-radius;
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+  .sidebar-item:hover & {
+    transform: scale(1.1);
+  }
+}
+
+.sidebar-brand {
+  flex-shrink: 1;
+  height: 42px;
+  width: 100%;
+  opacity: 1;
+  transition: opacity 0.7s cubic-bezier(0.4, 0, 0.2, 1),
+    transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.item-label {
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  opacity: 1;
+  transform: translateX(0);
+  transition: opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+    transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.wrapper-sidebar-badge {
+  flex-shrink: 0;
+  opacity: 1;
+  transform: scale(1);
+  transition: opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+    transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.item-badge {
+  display: grid;
+  align-items: center;
+  justify-items: center;
+  font-size: 0.75rem;
+  font-weight: 600;
+  height: 22px;
+  min-width: 22px;
+  padding: $small;
+  border-radius: $border-radius;
+  outline: 1px solid var(--bg-secondary-color);
+  background-color: var(--bg-color);
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.wrapper-sidebar-footer {
+  display: grid;
+  width: 100%;
+  border-top: var(--border-color);
+}
+
+.sidebar-section {
+  animation: slideIn 0.5s cubic-bezier(0.4, 0, 0.2, 1) backwards;
+
+  @for $i from 1 through 10 {
+    &:nth-child(#{$i}) {
+      animation-delay: #{$i * 0.05}s;
+    }
+  }
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
